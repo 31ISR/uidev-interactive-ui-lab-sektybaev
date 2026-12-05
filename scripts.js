@@ -2,6 +2,9 @@ const popup = document.querySelector('.popup-overlay')
 const openBtn = document.querySelector('#show-popup')
 const closeBtn = document.querySelector('.popup-close')
 
+const popupForm = document.querySelector('#popup-form')
+
+
 openBtn.addEventListener('click', () => {
     popup.classList.add('show')
 })
@@ -11,6 +14,15 @@ closeBtn.addEventListener('click', () => {
 popup.addEventListener('click', (e) => {
     if (e.target === popup) popup.classList.remove('show')
 })
+
+popupForm.addEventListener('submit', (e) => {
+    e.preventDefault()
+
+    alert('Сообщение отправлено')
+
+    popup.classList.remove('show')
+})
+
 
 document.querySelectorAll('.accordion-header').forEach(header => {
     header.addEventListener('click', () => {
